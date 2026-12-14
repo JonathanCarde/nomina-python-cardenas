@@ -70,10 +70,67 @@ if cedula_valida:
     print("\nINGRESO DE DATOS ECONÓMICOS")
     print("-" * 50)
 
-    sueldo_base = float(input("Sueldo base mensual: $ "))
-    horas_extra = int(input("Horas extra trabajadas: "))
-    bono = float(input("Bono adicional: $ "))
-    anticipos = float(input("Anticipos o préstamos: $ "))
+    # Validación del sueldo base
+    while True:
+        try:
+            sueldo_base = float(input("Sueldo base mensual: $ "))
+
+            if 0 < sueldo_base < float("inf"):
+                break
+            else:
+                print("Error: ingrese un sueldo válido mayor que cero.")
+
+        except ValueError:
+            print("Error: debe ingresar un valor numérico.")
+
+    # Validación de las horas extra
+    while True:
+        try:
+            horas_extra = int(input("Horas extra trabajadas: "))
+
+            if 0 <= horas_extra <= 60:
+                break
+            else:
+                print("Error: las horas extra deben estar entre 0 y 60.")
+
+        except ValueError:
+            print("Error: debe ingresar un número entero.")
+
+    # Validación del bono adicional
+    while True:
+        try:
+            bono = float(input("Bono adicional: $ "))
+
+            if 0 <= bono < float("inf"):
+                break
+            else:
+                print("Error: ingrese un bono válido no negativo.")
+
+        except ValueError:
+            print("Error: debe ingresar un valor numérico.")
+
+    # Cálculo preliminar de ingresos
+    valor_hora = sueldo_base / 240
+    pago_horas_extra = horas_extra * valor_hora * 1.5
+    total_ingresos = sueldo_base + pago_horas_extra + bono
+
+    # Validación de anticipos o préstamos
+    while True:
+        try:
+            anticipos = float(input("Anticipos o préstamos: $ "))
+
+            if not (0 <= anticipos < float("inf")):
+                print("Error: ingrese un anticipo válido no negativo.")
+
+            elif anticipos > total_ingresos:
+                print("Error: los anticipos no pueden superar los ingresos.")
+                print(f"Total de ingresos: $ {total_ingresos:.2f}")
+
+            else:
+                break
+
+        except ValueError:
+            print("Error: debe ingresar un valor numérico.")
 
     # Mostrar los datos ingresados
     print("\n" + "=" * 50)
@@ -91,6 +148,8 @@ if cedula_valida:
     print(f"Horas extra: {horas_extra}")
     print(f"Bono adicional: $ {bono:.2f}")
     print(f"Anticipos: $ {anticipos:.2f}")
+
+    print("\nTodos los datos fueron validados correctamente.")
 
 else:
     print("No se puede continuar con el proceso de nómina.")
