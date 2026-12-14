@@ -140,6 +140,14 @@ if cedula_valida:
     # Cálculo del sueldo neto
     sueldo_neto = total_ingresos - total_descuentos
 
+    # Clasificación salarial
+    if sueldo_neto < 500:
+        rango = "Bajo"
+    elif sueldo_neto <= 1000:
+        rango = "Medio"
+    else:
+        rango = "Alto"
+
     # Mostrar los datos del empleado
     print("\n" + "=" * 50)
     print("           DATOS DEL EMPLEADO")
@@ -168,9 +176,10 @@ if cedula_valida:
     print(f"Anticipos o préstamos: $ {anticipos:.2f}")
     print(f"Total de descuentos: $ {total_descuentos:.2f}")
 
-    # Mostrar el sueldo neto
+    # Mostrar el sueldo neto y rango salarial
     print("\n" + "=" * 50)
     print(f"SUELDO NETO A RECIBIR: $ {sueldo_neto:.2f}")
+    print(f"RANGO SALARIAL: {rango}")
     print("=" * 50)
 
 else:
