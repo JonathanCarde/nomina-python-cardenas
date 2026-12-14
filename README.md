@@ -64,7 +64,7 @@ El archivo nomina.exe se generará dentro de la carpeta dist.
 A continuación, se presenta un ejemplo del rol de pagos generado
 por el sistema.
 
-![Recibo de nómina](evidencias/recibo.png)
+![Recibo de nómina](evidencias/ImagendePruebas.png)
 
 ## Trabajo colaborativo
 
