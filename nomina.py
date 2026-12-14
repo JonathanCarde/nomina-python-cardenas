@@ -1,3 +1,4 @@
+
 # Universidad ECOTEC
 # Carrera: Ingeniería en Redes Inteligentes y Ciberseguridad
 # Asignatura: Programación I
@@ -109,7 +110,7 @@ if cedula_valida:
         except ValueError:
             print("Error: debe ingresar un valor numérico.")
 
-    # Cálculo preliminar de ingresos
+    # Cálculo de ingresos
     valor_hora = sueldo_base / 240
     pago_horas_extra = horas_extra * valor_hora * 1.5
     total_ingresos = sueldo_base + pago_horas_extra + bono
@@ -132,7 +133,14 @@ if cedula_valida:
         except ValueError:
             print("Error: debe ingresar un valor numérico.")
 
-    # Mostrar los datos ingresados
+    # Cálculo de descuentos
+    aporte_iess = total_ingresos * 0.0945
+    total_descuentos = aporte_iess + anticipos
+
+    # Cálculo del sueldo neto
+    sueldo_neto = total_ingresos - total_descuentos
+
+    # Mostrar los datos del empleado
     print("\n" + "=" * 50)
     print("           DATOS DEL EMPLEADO")
     print("=" * 50)
@@ -141,15 +149,29 @@ if cedula_valida:
     print(f"Cédula: {cedula}")
     print(f"Cargo: {cargo}")
 
-    print("\nDATOS ECONÓMICOS")
+    # Mostrar los ingresos
+    print("\nDETALLE DE INGRESOS")
     print("-" * 50)
 
     print(f"Sueldo base: $ {sueldo_base:.2f}")
-    print(f"Horas extra: {horas_extra}")
+    print(f"Valor por hora: $ {valor_hora:.2f}")
+    print(f"Horas extra trabajadas: {horas_extra}")
+    print(f"Pago de horas extra: $ {pago_horas_extra:.2f}")
     print(f"Bono adicional: $ {bono:.2f}")
-    print(f"Anticipos: $ {anticipos:.2f}")
+    print(f"Total de ingresos: $ {total_ingresos:.2f}")
 
-    print("\nTodos los datos fueron validados correctamente.")
+    # Mostrar los descuentos
+    print("\nDETALLE DE DESCUENTOS")
+    print("-" * 50)
+
+    print(f"Aporte IESS (9.45%): $ {aporte_iess:.2f}")
+    print(f"Anticipos o préstamos: $ {anticipos:.2f}")
+    print(f"Total de descuentos: $ {total_descuentos:.2f}")
+
+    # Mostrar el sueldo neto
+    print("\n" + "=" * 50)
+    print(f"SUELDO NETO A RECIBIR: $ {sueldo_neto:.2f}")
+    print("=" * 50)
 
 else:
     print("No se puede continuar con el proceso de nómina.")
