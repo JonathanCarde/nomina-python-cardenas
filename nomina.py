@@ -66,10 +66,31 @@ else:
 if cedula_valida:
     cargo = input("Cargo del empleado: ").strip()
 
-    print("\nDATOS DEL EMPLEADO")
+    # Ingreso de datos económicos
+    print("\nINGRESO DE DATOS ECONÓMICOS")
+    print("-" * 50)
+
+    sueldo_base = float(input("Sueldo base mensual: $ "))
+    horas_extra = int(input("Horas extra trabajadas: "))
+    bono = float(input("Bono adicional: $ "))
+    anticipos = float(input("Anticipos o préstamos: $ "))
+
+    # Mostrar los datos ingresados
+    print("\n" + "=" * 50)
+    print("           DATOS DEL EMPLEADO")
+    print("=" * 50)
+
     print(f"Nombre: {nombre}")
     print(f"Cédula: {cedula}")
     print(f"Cargo: {cargo}")
+
+    print("\nDATOS ECONÓMICOS")
+    print("-" * 50)
+
+    print(f"Sueldo base: $ {sueldo_base:.2f}")
+    print(f"Horas extra: {horas_extra}")
+    print(f"Bono adicional: $ {bono:.2f}")
+    print(f"Anticipos: $ {anticipos:.2f}")
 
 else:
     print("No se puede continuar con el proceso de nómina.")
